@@ -75,3 +75,32 @@ target_add_binary_data(${COMPONENT_LIB} "font_picture/HZK16C" TEXT)//连接字�
 - `F9`：切换断点
 - `F10`：单步跳过
 - `F11`：单步进入
+
+
+
+
+⌨️ 方案二：终端命令行（更可控）
+打开终端：VS Code 终端 → 新建终端（Ctrl+`），进入项目目录。
+初始化并关联：
+bash
+运行
+git init                  # 初始化本地仓库
+git branch -M main        # 主分支命名为 main（现代 GitHub 规范）
+git remote add origin https://github.com/用户名/仓库名.git  # 关联远程
+# 或 SSH 地址：git@github.com:用户名/仓库名.git
+提交与首次推送：
+bash
+运行
+git add .                 # 暂存所有更改
+git commit -m "feat: 初始提交"  # 本地提交
+git push -u origin main   # 首次推送并绑定上游
+🔐 SSH 密钥配置（免密推送，推荐）
+生成密钥：终端执行 ssh-keygen -t ed25519 -C "你的邮箱"，按回车三次。
+复制公钥：
+Windows：clip < ~/.ssh/id_ed25519.pub
+Mac：pbcopy < ~/.ssh/id_ed25519.pub
+GitHub 添加密钥：Settings → SSH and GPG keys → New SSH key → 粘贴公钥 → 保存。
+测试连接：终端执行 ssh -T git@github.com，显示 Hi 用户名! 即成功。
+📝 日常同步流程
+拉取远程更新（避免冲突）：git pull origin main（UI 点击「拉取」）。
+提交与推送：暂存 → 提交 → 推送（UI 点击「同步」）。
